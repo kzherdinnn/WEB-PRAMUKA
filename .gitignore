@@ -1,0 +1,72 @@
+# ========================
+# Dependencies
+# ========================
+node_modules/
+.pnp
+.pnp.js
+
+# ========================
+# Environment Variables (JANGAN DI-UPLOAD!)
+# ========================
+.env
+.env.local
+.env.development
+.env.development.local
+.env.test
+.env.test.local
+.env.production
+.env.production.local
+
+# ========================
+# Next.js (Client)
+# ========================
+client/.next/
+client/out/
+client/build/
+
+# ========================
+# Server Build Output
+# ========================
+server/dist/
+
+# ========================
+# Logs
+# ========================
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# ========================
+# Runtime & Cache
+# ========================
+.DS_Store
+Thumbs.db
+*.tsbuildinfo
+next-env.d.ts
+
+# ========================
+# Editor & IDE
+# ========================
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# ========================
+# Testing
+# ========================
+coverage/
+.nyc_output/
+
+# ========================
+# Misc
+# ========================
+.vercel
+.turbo
