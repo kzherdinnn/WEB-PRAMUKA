@@ -1,7 +1,7 @@
 {
-  "name": "backend",
+  "name": "web-pramuka-server",
   "version": "1.0.0",
-  "description": "",
+  "description": "Backend server untuk Website Pramuka",
   "main": "index.js",
   "scripts": {
     "start": "node dist/index.js",
