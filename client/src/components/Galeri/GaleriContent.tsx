@@ -29,7 +29,7 @@ const ALL_TAHUN = ["Semua", ...Array.from(new Set(PHOTOS.map((p) => p.tahun)))];
 export default function GaleriContent() {
   const [filterKegiatan, setFilterKegiatan] = useState("Semua");
   const [filterTahun, setFilterTahun] = useState("Semua");
-  const [lightbox, setLightbox] = useState<{ src: string; alt: string } | null>(null);
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [activeTab, setActiveTab] = useState<"foto" | "video">("foto");
 
   const filtered = PHOTOS.filter((p) => {
@@ -37,6 +37,16 @@ export default function GaleriContent() {
     const matchThn = filterTahun === "Semua" || p.tahun === filterTahun;
     return matchKeg && matchThn;
   });
+
+  const lightboxPhoto = lightboxIndex !== null ? filtered[lightboxIndex] : null;
+
+  const goNext = () => {
+    if (lightboxIndex !== null) setLightboxIndex((lightboxIndex + 1) % filtered.length);
+  };
+  const goPrev = () => {
+    if (lightboxIndex !== null) setLightboxIndex((lightboxIndex - 1 + filtered.length) % filtered.length);
+  };
+
 
   return (
     <section className="lg:py-24 py-14 dark:bg-dark px-4">
@@ -109,7 +119,7 @@ export default function GaleriContent() {
                   <div
                     key={photo.id}
                     className="break-inside-avoid cursor-pointer group relative overflow-hidden rounded-xl border border-border dark:border-dark_border"
-                    onClick={() => setLightbox({ src: photo.src, alt: photo.alt })}
+                    onClick={() => setLightboxIndex(filtered.indexOf(photo))}
                   >
                     <Image
                       src={photo.src}
@@ -162,26 +172,41 @@ export default function GaleriContent() {
       </div>
 
       {/* Lightbox */}
-      {lightbox && (
+      {lightboxPhoto && (
         <div
           className="fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-4"
-          onClick={() => setLightbox(null)}
+          onClick={() => setLightboxIndex(null)}
         >
+          {/* Close */}
           <button
-            className="absolute top-4 right-4 text-white text-3xl leading-none hover:text-grey transition-colors"
-            onClick={() => setLightbox(null)}
+            className="absolute top-4 right-4 text-white text-3xl leading-none hover:text-grey transition-colors z-10"
+            onClick={() => setLightboxIndex(null)}
           >
             ✕
           </button>
+          {/* Prev */}
+          <button
+            className="absolute left-4 top-1/2 -translate-y-1/2 text-white text-4xl hover:text-primary transition-colors z-10"
+            onClick={(e) => { e.stopPropagation(); goPrev(); }}
+          >
+            ‹
+          </button>
+          {/* Next */}
+          <button
+            className="absolute right-14 top-1/2 -translate-y-1/2 text-white text-4xl hover:text-primary transition-colors z-10"
+            onClick={(e) => { e.stopPropagation(); goNext(); }}
+          >
+            ›
+          </button>
           <div className="max-w-4xl max-h-[90vh] relative" onClick={(e) => e.stopPropagation()}>
             <Image
-              src={lightbox.src}
-              alt={lightbox.alt}
+              src={lightboxPhoto.src}
+              alt={lightboxPhoto.alt}
               width={1200}
               height={800}
               className="rounded-xl max-h-[85vh] w-auto object-contain"
             />
-            <p className="text-white text-center text-sm mt-3 opacity-70">{lightbox.alt}</p>
+            <p className="text-white text-center text-sm mt-3 opacity-70">{lightboxPhoto.alt} ({(lightboxIndex ?? 0) + 1}/{filtered.length})</p>
           </div>
         </div>
       )}

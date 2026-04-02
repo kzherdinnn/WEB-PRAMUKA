@@ -4,14 +4,14 @@ import Link from "next/link";
 import { Icon } from "@iconify/react";
 
 const TEAM = [
-  { role: "Ka. Mabigus", name: "Drs. H. Mulyono, M.Pd", img: "/images/testimonial/client-1.jpg" },
-  { role: "Pembina Putra", name: "Ahmad Zainuri, S.Pd", img: "/images/testimonial/client-2.jpg" },
-  { role: "Pembina Putri", name: "Rina Setyawati, S.Pd", img: "/images/testimonial/client-1.jpg" },
-  { role: "Pradana Putra", name: "Bima Arya", img: "/images/testimonial/client-2.jpg" },
-  { role: "Pradana Putri", name: "Sekar Ayu", img: "/images/testimonial/client-1.jpg" },
-  { role: "Pemangku Adat", name: "Bagus Setiawan", img: "/images/testimonial/client-2.jpg" },
-  { role: "Kerani (Sekretaris)", name: "Nabila Zahra", img: "/images/testimonial/client-1.jpg" },
-  { role: "Hartaka (Bendahara)", name: "Andi Saputra", img: "/images/testimonial/client-2.jpg" },
+  { role: "Pradana Putra", name: "Zaki Herdinnn", img: "/images/event/event-1.jpg" },
+  { role: "Pradana Putri", name: "Sekar Ayu", img: "/images/event/event-2.jpg" },
+  { role: "Pemangku Adat", name: "Bagus Setiawan", img: "/images/event/event-3.jpg" },
+  { role: "Kerani (Sekretaris)", name: "Nur Fadilah", img: "/images/event/event-4.jpg" },
+  { role: "Hartaka (Bendahara)", name: "Rizky Ramadhan", img: "/images/event/event-5.jpg" },
+  { role: "Seksi Kegiatan", name: "Ahmad Sulaiman", img: "/images/event/event-6.jpg" },
+  { role: "Seksi Humas", name: "Dewi Pratama", img: "/images/event/event-1.jpg" },
+  { role: "Seksi Perlengkapan", name: "Putra Bangsa", img: "/images/event/event-2.jpg" },
 ];
 
 const Pengurus = () => {
