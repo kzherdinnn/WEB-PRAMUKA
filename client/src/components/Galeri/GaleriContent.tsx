@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import Image from "next/image";
+import { Icon } from "@iconify/react";
 
 const PHOTOS = [
   { id: 1, src: "/images/causes/cause-1.jpg", alt: "Perkemahan Wirakarya", kegiatan: "Perkemahan", tahun: "2024" },
@@ -64,7 +65,7 @@ export default function GaleriContent() {
                   : "text-muted dark:text-white/50 hover:text-midnight_text dark:hover:text-white"
               }`}
             >
-              {tab === "foto" ? "📸 Foto" : "🎥 Video"}
+              {tab === "foto" ? <><Icon icon="solar:camera-bold" className="inline mr-1" /> Foto</> : <><Icon icon="solar:videocamera-bold" className="inline mr-1" /> Video</>}
             </button>
           ))}
         </div>
@@ -110,7 +111,7 @@ export default function GaleriContent() {
             {/* Masonry Grid */}
             {filtered.length === 0 ? (
               <div className="text-center py-20 text-muted dark:text-white/40">
-                <p className="text-4xl mb-3">📷</p>
+                <p className="text-4xl mb-3 text-muted"><Icon icon="solar:camera-bold" /></p>
                 <p>Tidak ada foto untuk filter ini.</p>
               </div>
             ) : (
@@ -130,7 +131,7 @@ export default function GaleriContent() {
                     />
                     <div className="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-all duration-300 flex items-center justify-center">
                       <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-center">
-                        <span className="text-3xl">🔍</span>
+                        <span className="text-3xl text-white"><Icon icon="solar:magnifer-bold" /></span>
                         <p className="text-white text-xs font-medium mt-1">{photo.alt}</p>
                       </div>
                     </div>
@@ -182,7 +183,7 @@ export default function GaleriContent() {
             className="absolute top-4 right-4 text-white text-3xl leading-none hover:text-grey transition-colors z-10"
             onClick={() => setLightboxIndex(null)}
           >
-            ✕
+            <Icon icon="solar:close-circle-bold" className="text-3xl" />
           </button>
           {/* Prev */}
           <button

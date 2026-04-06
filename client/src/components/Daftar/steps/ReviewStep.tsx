@@ -1,6 +1,7 @@
 "use client";
 import { FormData } from "../RegistrationForm";
 import { useState } from "react";
+import { Icon } from "@iconify/react";
 
 interface Props {
   formData: FormData;
@@ -10,7 +11,7 @@ interface Props {
 
 interface SectionProps {
   title: string;
-  icon: string;
+  icon: string; // now an Iconify icon name
   rows: { label: string; value: string }[];
 }
 
@@ -18,7 +19,7 @@ function ReviewSection({ title, icon, rows }: SectionProps) {
   return (
     <div className="mb-5 rounded-xl border border-border dark:border-dark_border overflow-hidden">
       <div className="px-5 py-3 bg-grey dark:bg-dark flex items-center gap-2 border-b border-border dark:border-dark_border">
-        <span>{icon}</span>
+        <span className="text-primary"><Icon icon={icon} className="text-lg" /></span>
         <h5 className="text-sm font-semibold text-midnight_text dark:text-white">{title}</h5>
       </div>
       <div className="divide-y divide-border dark:divide-dark_border">
@@ -45,7 +46,7 @@ export default function ReviewStep({ formData, onBack, onSubmit }: Props) {
   return (
     <div>
       <div className="px-6 py-5 mb-6 rounded-xl border border-primary/30 bg-primary/5 dark:bg-primary/10 flex items-start gap-3">
-        <span className="text-2xl">🔍</span>
+        <span className="text-2xl text-primary"><Icon icon="solar:magnifer-bold" /></span>
         <div>
           <h3 className="font-semibold text-base text-midnight_text dark:text-white mb-1">Review Data Pendaftaran</h3>
           <p className="text-xs text-muted dark:text-white/50">
@@ -56,7 +57,7 @@ export default function ReviewStep({ formData, onBack, onSubmit }: Props) {
 
       <ReviewSection
         title="Data Diri"
-        icon="👤"
+        icon="solar:user-bold"
         rows={[
           { label: "Nama Lengkap", value: formData.namaLengkap },
           { label: "Nama Panggilan", value: formData.namaPanggilan },
@@ -72,7 +73,7 @@ export default function ReviewStep({ formData, onBack, onSubmit }: Props) {
       />
       <ReviewSection
         title="Data Pendidikan"
-        icon="🎓"
+        icon="solar:square-academic-cap-bold"
         rows={[
           { label: "Sekolah", value: formData.sekolah },
           { label: "Kelas", value: formData.kelas },
@@ -82,7 +83,7 @@ export default function ReviewStep({ formData, onBack, onSubmit }: Props) {
       />
       <ReviewSection
         title="Data Kepramukaan"
-        icon="⚜️"
+        icon="solar:star-shine-bold"
         rows={[
           { label: "Gudep", value: formData.gudep },
           { label: "Ambalan", value: formData.ambalan },
@@ -94,7 +95,7 @@ export default function ReviewStep({ formData, onBack, onSubmit }: Props) {
       />
       <ReviewSection
         title="Minat & Bakat"
-        icon="🎯"
+        icon="solar:target-bold"
         rows={[
           { label: "Minat", value: formData.minat.join(", ") },
           { label: "Keahlian Khusus", value: formData.keahlianKhusus },
@@ -103,7 +104,7 @@ export default function ReviewStep({ formData, onBack, onSubmit }: Props) {
       />
       <ReviewSection
         title="Data Orang Tua"
-        icon="👨‍👩‍👧"
+        icon="solar:users-group-two-rounded-bold"
         rows={[
           { label: "Nama Ayah", value: formData.namaAyah },
           { label: "Nama Ibu", value: formData.namaIbu },
@@ -114,7 +115,7 @@ export default function ReviewStep({ formData, onBack, onSubmit }: Props) {
       />
       <ReviewSection
         title="Data Kesehatan"
-        icon="🏥"
+        icon="solar:health-bold"
         rows={[
           { label: "Golongan Darah", value: formData.golonganDarah },
           { label: "Riwayat Penyakit", value: formData.riwayatPenyakit },
@@ -126,7 +127,7 @@ export default function ReviewStep({ formData, onBack, onSubmit }: Props) {
       {/* Berkas */}
       <div className="mb-5 rounded-xl border border-border dark:border-dark_border overflow-hidden">
         <div className="px-5 py-3 bg-grey dark:bg-dark flex items-center gap-2 border-b border-border dark:border-dark_border">
-          <span>📎</span>
+          <span className="text-primary"><Icon icon="solar:clip-circle-bold" className="text-lg" /></span>
           <h5 className="text-sm font-semibold text-midnight_text dark:text-white">Berkas Dokumen</h5>
         </div>
         <div className="divide-y divide-border dark:divide-dark_border">
@@ -138,7 +139,7 @@ export default function ReviewStep({ formData, onBack, onSubmit }: Props) {
             <div key={i} className="grid grid-cols-5 gap-2 px-5 py-3">
               <span className="col-span-2 text-xs text-muted dark:text-white/50 font-medium">{item.label}</span>
               <span className={`col-span-3 text-xs ${item.file ? "text-primary font-medium" : "text-error"}`}>
-                {item.file ? `✅ ${item.file.name}` : "❌ Belum diupload"}
+                {item.file ? <><Icon icon="solar:check-circle-bold" className="inline text-primary mr-1" />{item.file.name}</> : <><Icon icon="solar:close-circle-bold" className="inline text-error mr-1" />Belum diupload</>}
               </span>
             </div>
           ))}
@@ -175,7 +176,7 @@ export default function ReviewStep({ formData, onBack, onSubmit }: Props) {
               </svg>
               Mengirim...
             </>
-          ) : "🚀 Kirim Pendaftaran"}
+          ) : <><Icon icon="solar:rocket-bold" className="inline" /> Kirim Pendaftaran</>}
         </button>
       </div>
     </div>

@@ -1,5 +1,6 @@
 "use client"
 import { useState } from "react"
+import { Icon } from "@iconify/react"
 
 export const TriSatya = () => {
     const [showLyrics, setShowLyrics] = useState({ mars: false, hymne: false })
@@ -44,7 +45,8 @@ Selamanya`
     return (
         <div id="trisatya" className="pb-10 md:scroll-m-[180px] scroll-m-28">
             <h3 className="text-black text-2xl font-semibold mt-10 mb-2 dark:text-white">
-                📜 Tri Satya & Dasa Darma Pramuka
+                <Icon icon="solar:diploma-bold" className="text-primary inline mr-2" />
+                Tri Satya & Dasa Darma Pramuka
             </h3>
             <p className="text-sm text-midnight_text dark:text-white/60 mb-6">
                 Tri Satya dan Dasa Darma adalah janji dan ketentuan moral yang menjadi landasan setiap anggota Pramuka.
@@ -52,7 +54,7 @@ Selamanya`
 
             {/* Tri Satya */}
             <div className="mb-6">
-                <h4 className="font-semibold text-lg text-midnight_text dark:text-white mb-3">🤝 Tri Satya</h4>
+                <h4 className="font-semibold text-lg text-midnight_text dark:text-white mb-3"><Icon icon="solar:handshake-bold" className="text-primary inline mr-2" />Tri Satya</h4>
                 <div className="p-5 rounded-xl border border-border dark:border-dark_border bg-grey dark:bg-darkmode">
                     <p className="text-xs text-muted dark:text-white/50 mb-3 italic">Diucapkan dalam setiap upacara pelantikan:</p>
                     {triSatya.map((line, i) => (
@@ -66,7 +68,7 @@ Selamanya`
 
             {/* Dasa Darma */}
             <div className="mb-6">
-                <h4 className="font-semibold text-lg text-midnight_text dark:text-white mb-3">⚖️ Dasa Darma Pramuka</h4>
+                <h4 className="font-semibold text-lg text-midnight_text dark:text-white mb-3"><Icon icon="solar:scale-bold" className="text-primary inline mr-2" />Dasa Darma Pramuka</h4>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                     {dasaDarma.map((d) => (
                         <div key={d.num} className="flex gap-3 items-center p-3.5 rounded-xl border border-border dark:border-dark_border hover:border-primary/50 hover:bg-primary/3 dark:hover:bg-primary/10 transition-colors">
@@ -81,7 +83,7 @@ Selamanya`
 
             {/* Mars & Hymne */}
             <div>
-                <h4 className="font-semibold text-lg text-midnight_text dark:text-white mb-3">🎵 Mars & Hymne Pramuka</h4>
+                <h4 className="font-semibold text-lg text-midnight_text dark:text-white mb-3"><Icon icon="solar:music-notes-bold" className="text-primary inline mr-2" />Mars & Hymne Pramuka</h4>
 
                 {/* Mars */}
                 <div className="mb-3 rounded-xl border border-border dark:border-dark_border overflow-hidden">
@@ -89,7 +91,7 @@ Selamanya`
                         className="w-full flex items-center justify-between px-5 py-4 text-left hover:bg-grey dark:hover:bg-darkmode transition-colors"
                         onClick={() => setShowLyrics(prev => ({ ...prev, mars: !prev.mars }))}
                     >
-                        <span className="font-semibold text-sm text-midnight_text dark:text-white">🎶 Mars Pramuka</span>
+                        <span className="font-semibold text-sm text-midnight_text dark:text-white"><Icon icon="solar:music-note-2-bold" className="text-primary inline mr-1" />Mars Pramuka</span>
                         <span className="text-muted dark:text-white/50 text-lg transition-transform duration-200" style={{ transform: showLyrics.mars ? "rotate(180deg)" : "rotate(0deg)" }}>
                             ▼
                         </span>
@@ -107,7 +109,7 @@ Selamanya`
                         className="w-full flex items-center justify-between px-5 py-4 text-left hover:bg-grey dark:hover:bg-darkmode transition-colors"
                         onClick={() => setShowLyrics(prev => ({ ...prev, hymne: !prev.hymne }))}
                     >
-                        <span className="font-semibold text-sm text-midnight_text dark:text-white">🎼 Hymne Pramuka</span>
+                        <span className="font-semibold text-sm text-midnight_text dark:text-white"><Icon icon="solar:music-note-3-bold" className="text-primary inline mr-1" />Hymne Pramuka</span>
                         <span className="text-muted dark:text-white/50 text-lg transition-transform duration-200" style={{ transform: showLyrics.hymne ? "rotate(180deg)" : "rotate(0deg)" }}>
                             ▼
                         </span>

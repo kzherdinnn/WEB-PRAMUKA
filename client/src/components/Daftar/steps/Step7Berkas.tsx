@@ -2,6 +2,7 @@
 import { FormData } from "../RegistrationForm";
 import { Field, NavButtons } from "./FormFields";
 import { useRef } from "react";
+import { Icon } from "@iconify/react";
 
 interface Props {
   data: FormData;
@@ -41,7 +42,7 @@ function FileUpload({ label, required, hint, file, accept = "image/*,application
         />
         {file ? (
           <div>
-            <span className="text-2xl block mb-1">✅</span>
+            <span className="text-2xl block mb-1 text-primary"><Icon icon="solar:check-circle-bold" /></span>
             <p className="text-sm font-medium text-primary">{file.name}</p>
             <p className="text-xs text-muted dark:text-white/40 mt-1">
               {(file.size / 1024).toFixed(0)} KB · Klik untuk ganti
@@ -49,7 +50,7 @@ function FileUpload({ label, required, hint, file, accept = "image/*,application
           </div>
         ) : (
           <div>
-            <span className="text-3xl block mb-2">📎</span>
+            <span className="text-3xl block mb-2 text-muted"><Icon icon="solar:clip-circle-bold" /></span>
             <p className="text-sm font-medium text-midnight_text dark:text-white">Klik untuk unggah</p>
             <p className="text-xs text-muted dark:text-white/40 mt-1">JPG, PNG, atau PDF · Maks. 5 MB</p>
           </div>
@@ -73,7 +74,7 @@ export default function Step7Berkas({ data, updateFields, onNext, onBack }: Prop
       <p className="text-sm text-muted dark:text-white/50 mb-2">Upload berkas persyaratan pendaftaran anggota Pramuka.</p>
       <div className="p-4 mb-6 rounded-xl border border-blue-200 dark:border-blue-800 bg-blue-50 dark:bg-blue-950/20">
         <p className="text-xs text-blue-700 dark:text-blue-400">
-          📌 Pastikan foto/scan jelas dan terbaca. Ukuran file maksimal 5 MB per berkas. Format yang diterima: JPG, PNG, atau PDF.
+          <Icon icon="solar:pin-bold" className="inline text-primary mr-1" /> Pastikan foto/scan jelas dan terbaca. Ukuran file maksimal 5 MB per berkas. Format yang diterima: JPG, PNG, atau PDF.
         </p>
       </div>
 

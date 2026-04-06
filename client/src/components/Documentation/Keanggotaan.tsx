@@ -1,3 +1,5 @@
+import { Icon } from "@iconify/react";
+
 export const Keanggotaan = () => {
     const rights = [
         "Mengikuti seluruh kegiatan Pramuka Penegak yang diselenggarakan",
@@ -21,22 +23,22 @@ export const Keanggotaan = () => {
 
     const features = [
         {
-            icon: "🪪",
+            icon: "solar:card-2-bold",
             title: "Kartu Anggota Digital",
             desc: "Kartu digital berisi foto, nama lengkap, NIS, nama ambalan, dan QR Code unik yang digunakan untuk sistem absensi kegiatan."
         },
         {
-            icon: "📱",
+            icon: "solar:smartphone-bold",
             title: "QR Code Absensi",
             desc: "QR Code unik per anggota. Ditunjukkan kepada petugas saat pelaksanaan kegiatan untuk mencatat kehadiran secara digital."
         },
         {
-            icon: "📅",
+            icon: "solar:calendar-bold",
             title: "Riwayat Kegiatan",
             desc: "Pantau semua kegiatan yang pernah Anda ikuti beserta status kehadiran secara rinci melalui dashboard anggota."
         },
         {
-            icon: "✏️",
+            icon: "solar:pen-bold",
             title: "Edit Profil",
             desc: "Perbarui data diri kapan saja melalui dashboard anggota. Perubahan akan melalui verifikasi admin untuk keakuratan data."
         },
@@ -45,7 +47,8 @@ export const Keanggotaan = () => {
     return (
         <div id="keanggotaan" className="pb-10 md:scroll-m-[180px] scroll-m-28">
             <h3 className="text-black text-2xl font-semibold mt-10 mb-2 dark:text-white">
-                🪪 Keanggotaan & Hak Akses
+                <Icon icon="solar:card-2-bold" className="text-primary inline mr-2" />
+                Keanggotaan & Hak Akses
             </h3>
             <p className="text-sm text-midnight_text dark:text-white/60 mb-6">
                 Sebagai anggota aktif Pramuka Penegak, Anda memiliki hak dan kewajiban yang wajib dipahami dan dijalankan.
@@ -55,7 +58,7 @@ export const Keanggotaan = () => {
                 {/* Hak */}
                 <div className="p-5 rounded-xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/20">
                     <h5 className="font-semibold text-emerald-700 dark:text-emerald-400 text-base mb-3">
-                        ✅ Hak Anggota
+                        <Icon icon="solar:check-circle-bold" className="inline mr-1" /> Hak Anggota
                     </h5>
                     <ul className="flex flex-col gap-2">
                         {rights.map((r, i) => (
@@ -70,7 +73,7 @@ export const Keanggotaan = () => {
                 {/* Kewajiban */}
                 <div className="p-5 rounded-xl border border-amber-200 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/20">
                     <h5 className="font-semibold text-amber-700 dark:text-amber-400 text-base mb-3">
-                        📌 Kewajiban Anggota
+                        <Icon icon="solar:pin-bold" className="inline mr-1" /> Kewajiban Anggota
                     </h5>
                     <ul className="flex flex-col gap-2">
                         {duties.map((d, i) => (
@@ -85,12 +88,13 @@ export const Keanggotaan = () => {
 
             {/* Fitur Dashboard Anggota */}
             <h4 className="font-semibold text-lg text-midnight_text dark:text-white mb-4">
-                📊 Fitur Dashboard Anggota
+                <Icon icon="solar:chart-square-bold" className="text-primary inline mr-2" />
+                Fitur Dashboard Anggota
             </h4>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {features.map((f, i) => (
                     <div key={i} className="p-4 rounded-xl border border-border dark:border-dark_border hover:border-primary/50 transition-colors">
-                        <div className="text-2xl mb-2">{f.icon}</div>
+                        <div className="text-2xl mb-2 text-primary"><Icon icon={f.icon} /></div>
                         <h6 className="font-semibold text-sm text-midnight_text dark:text-white mb-1">{f.title}</h6>
                         <p className="text-xs text-muted dark:text-white/50 leading-relaxed">{f.desc}</p>
                     </div>

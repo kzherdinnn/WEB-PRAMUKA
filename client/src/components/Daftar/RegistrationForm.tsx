@@ -9,6 +9,7 @@ import Step6Kesehatan from "./steps/Step6Kesehatan";
 import Step7Berkas from "./steps/Step7Berkas";
 import ReviewStep from "./steps/ReviewStep";
 import SuccessStep from "./steps/SuccessStep";
+import { Icon } from "@iconify/react";
 
 export type FormData = {
   // Step 1 - Data Diri
@@ -69,13 +70,13 @@ const INITIAL_DATA: FormData = {
 };
 
 const STEPS = [
-  { num: 1, label: "Data Diri", icon: "👤" },
-  { num: 2, label: "Pendidikan", icon: "🎓" },
-  { num: 3, label: "Kepramukaan", icon: "⚜️" },
-  { num: 4, label: "Minat & Bakat", icon: "🎯" },
-  { num: 5, label: "Orang Tua", icon: "👨‍👩‍👧" },
-  { num: 6, label: "Kesehatan", icon: "🏥" },
-  { num: 7, label: "Berkas", icon: "📎" },
+  { num: 1, label: "Data Diri", icon: "solar:user-bold" },
+  { num: 2, label: "Pendidikan", icon: "solar:square-academic-cap-bold" },
+  { num: 3, label: "Kepramukaan", icon: "solar:star-shine-bold" },
+  { num: 4, label: "Minat & Bakat", icon: "solar:target-bold" },
+  { num: 5, label: "Orang Tua", icon: "solar:users-group-two-rounded-bold" },
+  { num: 6, label: "Kesehatan", icon: "solar:health-bold" },
+  { num: 7, label: "Berkas", icon: "solar:clip-circle-bold" },
 ];
 
 export default function RegistrationForm() {
@@ -132,7 +133,7 @@ export default function RegistrationForm() {
                         : "bg-white dark:bg-dark border-border dark:border-dark_border text-muted"
                     }`}
                   >
-                    {s.num < currentStep ? "✓" : s.num}
+                    {s.num < currentStep ? <Icon icon="solar:check-read-bold" className="text-sm" /> : s.num}
                   </div>
                   <span className={`text-xs font-medium hidden sm:block ${s.num === currentStep ? "text-primary" : "text-muted dark:text-white/40"}`}>
                     {s.label}
@@ -148,7 +149,7 @@ export default function RegistrationForm() {
           {/* Step Header */}
           {!isReview && (
             <div className="px-8 py-5 border-b border-border dark:border-dark_border bg-grey dark:bg-dark flex items-center gap-3">
-              <span className="text-2xl">{STEPS[currentStep - 1].icon}</span>
+              <span className="text-2xl text-primary"><Icon icon={STEPS[currentStep - 1].icon} /></span>
               <div>
                 <p className="text-xs text-muted dark:text-white/50 font-medium">Langkah {currentStep} dari 7</p>
                 <h3 className="text-lg font-semibold text-midnight_text dark:text-white">{STEPS[currentStep - 1].label}</h3>

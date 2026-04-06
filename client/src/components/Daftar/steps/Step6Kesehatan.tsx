@@ -1,5 +1,6 @@
 import { FormData } from "../RegistrationForm";
 import { Field, Select, Textarea, NavButtons } from "./FormFields";
+import { Icon } from "@iconify/react";
 
 interface Props {
   data: FormData;
@@ -17,7 +18,7 @@ export default function Step6Kesehatan({ data, updateFields, onNext, onBack }: P
 
       <div className="p-4 mb-5 rounded-xl border border-amber-200 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/20">
         <p className="text-xs text-amber-700 dark:text-amber-400">
-          ⚠️ Isi dengan jujur. Data kesehatan ini membantu kami memberikan pertolongan pertama yang tepat saat kegiatan berlangsung.
+          <Icon icon="solar:danger-triangle-bold" className="inline mr-1" /> Isi dengan jujur. Data kesehatan ini membantu kami memberikan pertolongan pertama yang tepat saat kegiatan berlangsung.
         </p>
       </div>
 

@@ -38,7 +38,7 @@ Selamanya`;
                     <article className="p-10 bg-grey dark:bg-darkmode rounded-3xl shadow-xl transition-all hover:shadow-2xl border-b-8 border-primary" data-aos="fade-right">
                         <div className="flex items-center justify-between mb-8">
                             <h3 className="text-3xl font-bold text-midnight_text dark:text-white flex items-center gap-4 italic italic-bold">
-                                🎶 Mars Pramuka
+                                <Icon icon="solar:music-note-2-bold" className="inline text-primary mr-2" />Mars Pramuka
                             </h3>
                             <button 
                                 onClick={() => setShowMars(!showMars)}
@@ -64,7 +64,7 @@ Selamanya`;
                     <article className="p-10 bg-grey dark:bg-darkmode rounded-3xl shadow-xl transition-all hover:shadow-2xl border-b-8 border-secondary" data-aos="fade-left">
                         <div className="flex items-center justify-between mb-8">
                             <h3 className="text-3xl font-bold text-midnight_text dark:text-white flex items-center gap-4 italic">
-                                🎼 Hymne Pramuka
+                                <Icon icon="solar:music-note-3-bold" className="inline text-primary mr-2" />Hymne Pramuka
                             </h3>
                             <button 
                                 onClick={() => setShowHymne(!showHymne)}

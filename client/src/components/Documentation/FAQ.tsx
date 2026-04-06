@@ -1,5 +1,6 @@
 "use client"
 import { useState } from "react"
+import { Icon } from "@iconify/react"
 
 export const FAQ = () => {
     const [openId, setOpenId] = useState<number | null>(null)
@@ -60,7 +61,8 @@ export const FAQ = () => {
     return (
         <div id="faq" className="pb-10 md:scroll-m-[180px] scroll-m-28">
             <h3 className="text-black text-2xl font-semibold mt-10 mb-2 dark:text-white">
-                ❓ Pertanyaan yang Sering Diajukan (FAQ)
+                <Icon icon="solar:question-circle-bold" className="text-primary inline mr-2" />
+                Pertanyaan yang Sering Diajukan (FAQ)
             </h3>
             <p className="text-sm text-midnight_text dark:text-white/60 mb-6">
                 Temukan jawaban atas pertanyaan umum seputar keanggotaan dan penggunaan website.

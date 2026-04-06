@@ -43,7 +43,7 @@ const EventList = () => {
                     : "text-muted dark:text-white/50 hover:text-midnight_text dark:hover:text-white"
                 }`}
               >
-                {tab === "Semua" ? "🗂 Semua" : tab === "Akan Datang" ? "📅 Akan Datang" : "✅ Selesai"}
+                {tab === "Semua" ? <><Icon icon="solar:folder-bold" className="inline mr-1" /> Semua</> : tab === "Akan Datang" ? <><Icon icon="solar:calendar-bold" className="inline mr-1" /> Akan Datang</> : <><Icon icon="solar:check-circle-bold" className="inline mr-1" /> Selesai</>}
               </button>
             ))}
           </div>
@@ -67,7 +67,7 @@ const EventList = () => {
         {/* Empty State */}
         {filtered.length === 0 && (
           <div className="text-center py-24">
-            <p className="text-5xl mb-4">📭</p>
+            <p className="text-5xl mb-4 text-muted"><Icon icon="solar:mailbox-bold" /></p>
             <p className="text-xl font-medium text-midnight_text dark:text-white mb-2">Tidak ada kegiatan ditemukan</p>
             <p className="text-muted dark:text-white/50">Coba ubah filter atau kata kunci pencarian.</p>
           </div>
@@ -89,7 +89,7 @@ const EventList = () => {
                   />
                   {/* Status Badge */}
                   <div className={`absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-bold text-white ${done ? "bg-gray-500" : "bg-green-500"}`}>
-                    {done ? "✅ Selesai" : "📅 Akan Datang"}
+                    {done ? <><Icon icon="solar:check-circle-bold" className="inline mr-1" /> Selesai</> : <><Icon icon="solar:calendar-bold" className="inline mr-1" /> Akan Datang</>}
                   </div>
                   {/* Date Badge */}
                   <div className="px-3 py-2 bg-linear-to-r from-primary to-secondary absolute z-1 top-3 right-3 rounded-md text-white text-center">

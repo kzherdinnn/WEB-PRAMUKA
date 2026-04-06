@@ -1,8 +1,10 @@
+import { Icon } from "@iconify/react";
+
 export const TingkatanPenegak = () => {
     const tingkatan = [
         {
             level: "Penegak Bantara",
-            icon: "🥉",
+            icon: "solar:medal-ribbon-bold",
             color: "border-amber-300 bg-amber-50 dark:bg-amber-950/20 dark:border-amber-700",
             badge: "bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-400",
             desc: "Tingkatan pertama dalam Pramuka Penegak. Anggota yang baru saja naik dari Pramuka Penggalang atau baru bergabung di usia Penegak.",
@@ -16,7 +18,7 @@ export const TingkatanPenegak = () => {
         },
         {
             level: "Penegak Laksana",
-            icon: "🥇",
+            icon: "solar:medal-ribbons-star-bold",
             color: "border-emerald-300 bg-emerald-50 dark:bg-emerald-950/20 dark:border-emerald-700",
             badge: "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-400",
             desc: "Tingkatan tertinggi dalam Pramuka Penegak. Anggota yang telah membuktikan kepemimpinan dan pengabdian yang lebih matang.",
@@ -44,7 +46,8 @@ export const TingkatanPenegak = () => {
     return (
         <div id="tingkatan" className="pb-10 md:scroll-m-[180px] scroll-m-28">
             <h3 className="text-black text-2xl font-semibold mt-10 mb-2 dark:text-white">
-                🎖️ Tingkatan Pramuka Penegak
+                <Icon icon="solar:medal-ribbons-star-bold" className="text-primary inline mr-2" />
+                Tingkatan Pramuka Penegak
             </h3>
             <p className="text-sm text-midnight_text dark:text-white/60 mb-6">
                 Pramuka Penegak memiliki 2 tingkatan kecakapan yang dicapai melalui pembinaan dan pengujian SKU.
@@ -55,7 +58,7 @@ export const TingkatanPenegak = () => {
                 {tingkatan.map((t) => (
                     <div key={t.level} className={`p-5 rounded-xl border-2 ${t.color}`}>
                         <div className="flex items-center gap-2 mb-2">
-                            <span className="text-2xl">{t.icon}</span>
+                            <span className="text-2xl"><Icon icon={t.icon} /></span>
                             <span className={`px-2.5 py-1 rounded-full text-xs font-bold ${t.badge}`}>{t.level}</span>
                         </div>
                         <p className="text-xs text-midnight_text dark:text-white/60 leading-relaxed mb-3">{t.desc}</p>
@@ -74,7 +77,8 @@ export const TingkatanPenegak = () => {
 
             {/* Struktur Organisasi */}
             <h4 className="font-semibold text-lg text-midnight_text dark:text-white mb-4">
-                🏛️ Struktur Organisasi Ambalan
+                <Icon icon="solar:buildings-bold" className="text-primary inline mr-2" />
+                Struktur Organisasi Ambalan
             </h4>
             <div className="rounded-xl border border-border dark:border-dark_border overflow-hidden">
                 <div className="grid grid-cols-3 bg-grey dark:bg-darkmode px-4 py-2.5 text-xs font-bold text-midnight_text dark:text-white uppercase tracking-wide border-b border-border dark:border-dark_border">

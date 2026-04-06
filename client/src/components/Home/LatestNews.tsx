@@ -25,7 +25,7 @@ const LatestNews = () => {
     ];
 
     return (
-        <section className="lg:py-28 py-16 bg-white dark:bg-dark">
+        <section className="lg:py-28 py-16 bg-gray-50 dark:bg-dark_accent">
             <div className="container mx-auto lg:max-w-(--breakpoint-xl) px-4">
                 <div className="flex justify-between items-end mb-16" data-aos="fade-up">
                     <div className="lg:col-span-6">
@@ -43,7 +43,7 @@ const LatestNews = () => {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                     {news.map((item, index) => (
-                        <div key={index} className="group overflow-hidden rounded-2xl bg-gray-50 dark:bg-dark_accent shadow-sm hover:shadow-xl transition-all duration-300" data-aos="fade-up" data-aos-delay={`${index * 200}`}>
+                        <div key={index} className="group overflow-hidden rounded-2xl bg-white dark:bg-dark_accent shadow-sm dark:shadow-none hover:shadow-xl transition-all duration-300 border border-border dark:border-dark_border" data-aos="fade-up" data-aos-delay={`${index * 200}`}>
                             <div className="relative h-64 overflow-hidden">
                                 <Image 
                                     src={item.image} 
@@ -51,7 +51,7 @@ const LatestNews = () => {
                                     fill 
                                     className="object-cover group-hover:scale-110 transition-transform duration-500"
                                 />
-                                <div className="absolute top-4 left-4 bg-primary text-white text-xs font-bold px-3 py-1 rounded-full uppercase">
+                                <div className="absolute top-4 left-4 bg-primary text-white text-xs font-bold px-3 py-1 rounded-full uppercase shadow-md">
                                     {item.category}
                                 </div>
                             </div>
@@ -65,7 +65,7 @@ const LatestNews = () => {
                                 </h3>
                                 <Link 
                                     href={`/berita/${index}`} 
-                                    className="flex items-center gap-2 text-primary dark:text-white font-semibold text-sm hover:translate-x-2 transition-transform"
+                                    className="flex items-center gap-2 text-primary font-semibold text-sm hover:translate-x-2 transition-transform"
                                 >
                                     Selengkapnya 
                                     <Icon icon="solar:arrow-right-linear" />

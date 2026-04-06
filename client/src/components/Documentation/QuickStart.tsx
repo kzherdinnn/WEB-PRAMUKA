@@ -47,7 +47,7 @@ export const QuickStart = () => {
               <div className="py-4 px-3 rounded-md bg-black">
                 <p className="text-sm text-gray-400">npm run build or yarn build</p>
               </div>
-              <p className="text-base font-medium text-midnight_text dark:text-white/50 mt-6">Finally, Your webiste is ready to be deployed.🥳</p>
+              <p className="text-base font-medium text-midnight_text dark:text-white/50 mt-6">Finally, Your webiste is ready to be deployed.</p>
           </div>
         </div>
     )

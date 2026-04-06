@@ -1,4 +1,5 @@
 import React from "react";
+import { Icon } from "@iconify/react";
 
 const VisiMisi = () => {
   return (
@@ -19,7 +20,7 @@ const VisiMisi = () => {
           <div className="p-10 bg-white dark:bg-dark rounded-3xl shadow-xl border-t-8 border-primary transition-transform duration-300 hover:-translate-y-2">
             <h3 className="text-3xl font-bold text-midnight_text dark:text-white mb-6 flex items-center gap-4">
               <span className="bg-primary/10 text-primary w-14 h-14 flex items-center justify-center rounded-full">
-                👁️
+                <Icon icon="solar:eye-bold" className="text-2xl" />
               </span>
               Visi
             </h3>
@@ -33,7 +34,7 @@ const VisiMisi = () => {
           <div className="p-10 bg-white dark:bg-dark rounded-3xl shadow-xl border-t-8 border-secondary transition-transform duration-300 hover:-translate-y-2">
             <h3 className="text-3xl font-bold text-midnight_text dark:text-white mb-6 flex items-center gap-4">
               <span className="bg-secondary/10 text-secondary w-14 h-14 flex items-center justify-center rounded-full">
-                🎯
+                <Icon icon="solar:target-bold" className="text-2xl" />
               </span>
               Misi
             </h3>

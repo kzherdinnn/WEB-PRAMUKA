@@ -1,45 +1,47 @@
+import { Icon } from "@iconify/react";
+
 export const CaraPendaftaran = () => {
     const steps = [
         {
             step: "01",
             title: "Buat Akun",
             desc: "Daftar akun menggunakan email aktif atau akun Google melalui halaman Sign Up. Akun baru otomatis mendapat role USER.",
-            icon: "👤",
+            icon: "solar:user-bold",
             color: "bg-blue-50 border-blue-200 dark:bg-blue-950/30 dark:border-blue-800"
         },
         {
             step: "02",
             title: "Isi Form Pendaftaran",
             desc: "Kunjungi halaman /daftar dan isi form pendaftaran 7 langkah secara lengkap dan jujur.",
-            icon: "📝",
+            icon: "solar:document-add-bold",
             color: "bg-emerald-50 border-emerald-200 dark:bg-emerald-950/30 dark:border-emerald-800"
         },
         {
             step: "03",
             title: "Upload Berkas",
             desc: "Upload foto diri, kartu pelajar, dan surat izin orang tua pada Step 7 form pendaftaran.",
-            icon: "📎",
+            icon: "solar:clip-circle-bold",
             color: "bg-amber-50 border-amber-200 dark:bg-amber-950/30 dark:border-amber-800"
         },
         {
             step: "04",
             title: "Review & Submit",
             desc: "Periksa kembali semua data pada halaman review, lalu klik tombol Submit untuk mengirim pendaftaran.",
-            icon: "✅",
+            icon: "solar:check-circle-bold",
             color: "bg-violet-50 border-violet-200 dark:bg-violet-950/30 dark:border-violet-800"
         },
         {
             step: "05",
             title: "Tunggu Verifikasi",
             desc: "Data akan diverifikasi oleh admin dalam 1-3 hari kerja. Status pendaftaran dapat dicek di Dashboard Anggota.",
-            icon: "⏳",
+            icon: "solar:hourglass-bold",
             color: "bg-orange-50 border-orange-200 dark:bg-orange-950/30 dark:border-orange-800"
         },
         {
             step: "06",
             title: "Resmi Menjadi Anggota",
             desc: "Setelah admin menyetujui, Anda resmi menjadi Anggota Pramuka Penegak dan dapat mengakses seluruh fitur.",
-            icon: "🎉",
+            icon: "solar:confetti-bold",
             color: "bg-green-50 border-green-200 dark:bg-green-950/30 dark:border-green-800"
         },
     ]
@@ -57,7 +59,8 @@ export const CaraPendaftaran = () => {
     return (
         <div id="pendaftaran" className="pb-10 md:scroll-m-[180px] scroll-m-28">
             <h3 className="text-black text-2xl font-semibold mt-10 mb-2 dark:text-white">
-                📝 Cara Pendaftaran
+                <Icon icon="solar:document-add-bold" className="text-primary inline mr-2" />
+                Cara Pendaftaran
             </h3>
             <p className="text-sm text-midnight_text dark:text-white/60 mb-6">
                 Ikuti 6 langkah mudah berikut untuk mendaftar sebagai anggota Pramuka Penegak.
@@ -73,7 +76,7 @@ export const CaraPendaftaran = () => {
                             </div>
                         </div>
                         <div>
-                            <div className="text-xl mb-1">{s.icon}</div>
+                            <div className="text-xl mb-1 text-primary"><Icon icon={s.icon} /></div>
                             <h6 className="font-semibold text-sm text-midnight_text dark:text-white mb-1">{s.title}</h6>
                             <p className="text-xs text-midnight_text dark:text-white/60 leading-relaxed">{s.desc}</p>
                         </div>
@@ -83,7 +86,8 @@ export const CaraPendaftaran = () => {
 
             {/* Form 7 Steps Detail */}
             <h4 className="font-semibold text-lg text-midnight_text dark:text-white mb-4">
-                📋 Detail Form Pendaftaran (7 Langkah)
+                <Icon icon="solar:clipboard-list-bold" className="text-primary inline mr-2" />
+                Detail Form Pendaftaran (7 Langkah)
             </h4>
             <div className="rounded-xl border border-border dark:border-dark_border overflow-hidden">
                 {formSteps.map((f, i) => (

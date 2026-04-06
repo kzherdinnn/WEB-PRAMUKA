@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Icon } from "@iconify/react";
 
 interface Props {
   namaLengkap: string;
@@ -16,7 +17,7 @@ export default function SuccessStep({ namaLengkap }: Props) {
         </div>
 
         <h1 className="text-3xl md:text-4xl font-bold text-midnight_text dark:text-white mb-3">
-          Pendaftaran Berhasil! 🎉
+          Pendaftaran Berhasil!
         </h1>
         <p className="text-lg text-muted dark:text-white/60 mb-2">
           Halo, <span className="font-semibold text-midnight_text dark:text-white">{namaLengkap || "Calon Anggota"}</span>!
@@ -29,13 +30,13 @@ export default function SuccessStep({ namaLengkap }: Props) {
         {/* Status Flow */}
         <div className="flex items-center gap-0 mb-10 flex-wrap justify-center">
           {[
-            { icon: "📝", label: "Dikirim", active: true },
-            { icon: "⏳", label: "Menunggu Verifikasi", active: false },
-            { icon: "✅", label: "Disetujui → Aktif", active: false },
+            { icon: "solar:document-add-bold", label: "Dikirim", active: true },
+            { icon: "solar:hourglass-bold", label: "Menunggu Verifikasi", active: false },
+            { icon: "solar:check-circle-bold", label: "Disetujui → Aktif", active: false },
           ].map((s, i) => (
             <div key={i} className="flex items-center">
               <div className={`flex flex-col items-center px-4 py-3 rounded-xl ${s.active ? "bg-primary/10 border border-primary/30" : "bg-grey dark:bg-darkmode border border-border dark:border-dark_border"}`}>
-                <span className="text-xl mb-1">{s.icon}</span>
+                <span className="text-xl mb-1 text-primary"><Icon icon={s.icon} /></span>
                 <span className={`text-xs font-medium ${s.active ? "text-primary" : "text-muted dark:text-white/50"}`}>{s.label}</span>
               </div>
               {i < 2 && <span className="text-muted dark:text-white/30 px-2">→</span>}
@@ -45,7 +46,7 @@ export default function SuccessStep({ namaLengkap }: Props) {
 
         {/* Info box */}
         <div className="p-5 rounded-xl border border-border dark:border-dark_border bg-grey dark:bg-darkmode max-w-lg text-left mb-10">
-          <h5 className="font-semibold text-sm text-midnight_text dark:text-white mb-3">📌 Langkah Selanjutnya:</h5>
+          <h5 className="font-semibold text-sm text-midnight_text dark:text-white mb-3"><Icon icon="solar:pin-bold" className="inline text-primary mr-1" />Langkah Selanjutnya:</h5>
           <ul className="space-y-2">
             {[
               "Admin akan memverifikasi data dalam 1–3 hari kerja",

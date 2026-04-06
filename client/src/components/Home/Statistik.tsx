@@ -23,7 +23,7 @@ const StatCard = ({ icon, color, value, suffix, label, started }: {
 }) => {
     const count = useCountUp(value, 2000, started);
     return (
-        <div className="flex flex-col items-center p-8 bg-gray-50 dark:bg-dark_accent rounded-2xl shadow-sm hover:shadow-lg transition-all duration-300 transform hover:-translate-y-2 border border-border">
+        <div className="flex flex-col items-center p-8 bg-gray-50 dark:bg-dark_accent rounded-2xl shadow-sm dark:shadow-none hover:shadow-lg transition-all duration-300 transform hover:-translate-y-2 border border-border dark:border-dark_border">
             <div className={`${color} w-20 h-20 rounded-full flex items-center justify-center mb-6`}>
                 <Icon icon={icon} className="text-4xl" />
             </div>

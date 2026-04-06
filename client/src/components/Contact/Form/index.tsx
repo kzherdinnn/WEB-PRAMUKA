@@ -1,5 +1,6 @@
 import React from "react";
 import Image from "next/image";
+import { Icon } from "@iconify/react";
 
 const ContactForm = () => {
   return (
@@ -43,7 +44,7 @@ const ContactForm = () => {
               </div>
 
               <button type="button" className="bg-primary hover:bg-darkprimary text-white py-3 px-8 rounded-xl font-bold mt-2 transition-all duration-300 shadow-lg shadow-primary/30 flex items-center justify-center gap-2">
-                🚀 Kirim Pesan
+                <Icon icon="solar:rocket-bold" className="inline" /> Kirim Pesan
               </button>
             </form>
           </div>
