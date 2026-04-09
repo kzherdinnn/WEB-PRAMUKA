@@ -4,7 +4,7 @@ export const menuItems = [
   { name: "Kegiatan", href: "/kegiatan" },
   { name: "Berita", href: "/blog" },
   { name: "Galeri", href: "/galeri" },
-  { name: "Kontak", href: "/kontak" },
+  { name: "Kontak", href: "/#kontak" },
 ];
 
 export const helpdata: { icon: string; title: string; text: string }[] = [

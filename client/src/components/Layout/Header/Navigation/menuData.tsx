@@ -34,5 +34,5 @@ export const headerData: HeaderItem[] = [
       { label: "Aturan Seragam", href: "/documentation/seragam" },
     ]
   },
-  { label: "Kontak", href: "/kontak" },
+  { label: "Kontak", href: "/#kontak" },
 ];

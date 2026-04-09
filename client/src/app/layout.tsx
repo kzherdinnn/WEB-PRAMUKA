@@ -10,37 +10,39 @@ import SessionProviderComp from "@/components/nextauth/SessionProvider";
 import { AuthDialogProvider } from "./context/AuthDialogContext";
 const bricolage = Bricolage_Grotesque({ subsets: ["latin"] });
 import NextTopLoader from 'nextjs-toploader';
+import Preloader from '@/components/Preloader';
 
 export default function RootLayout({
   children,
   session,
 }: Readonly<{
   children: React.ReactNode;
-  session:any
+  session: any
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={bricolage.className}>
-      <NextTopLoader color="#FF4D7E" />
-      <DonationProvider>
-        <AuthDialogProvider>
-      <SessionProviderComp session={session}>
-        <ThemeProvider
-          attribute="class"
-          enableSystem={true}
-          defaultTheme="system"
-        >
-          <Aoscompo>
-            <Header />
-            
-            {children}
-            
-            <Footer />
-          </Aoscompo>
-          <ScrollToTop />
-        </ThemeProvider>
-        </SessionProviderComp>
-        </AuthDialogProvider>
+        <Preloader />
+        <NextTopLoader color="#FF4D7E" />
+        <DonationProvider>
+          <AuthDialogProvider>
+            <SessionProviderComp session={session}>
+              <ThemeProvider
+                attribute="class"
+                enableSystem={true}
+                defaultTheme="system"
+              >
+                <Aoscompo>
+                  <Header />
+
+                  {children}
+
+                  <Footer />
+                </Aoscompo>
+                <ScrollToTop />
+              </ThemeProvider>
+            </SessionProviderComp>
+          </AuthDialogProvider>
         </DonationProvider>
       </body>
     </html>
